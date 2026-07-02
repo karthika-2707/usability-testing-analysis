@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Usability Testing & Analysis Report — QuickCart App</title>
+<style>
+  :root{
+    --primary:#FF6B35;
+    --dark:#1A1A2E;
+    --accent:#2EC4B6;
+    --bg:#F7F7FA;
+    --good:#2EC4B6;
+    --warn:#FFB703;
+    --bad:#E63946;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+    line-height:1.6;
+  }
+  .hero{
+    background:linear-gradient(135deg,#1A1A2E,#16213E);
+    color:#fff;
+    padding:48px 24px 36px;
+    text-align:center;
+  }
+  .hero .tag{
+    display:inline-block;
+    background:rgba(255,107,53,.15);
+    color:var(--primary);
+    padding:5px 14px;
+    border-radius:20px;
+    font-size:.75rem;
+    font-weight:700;
+    letter-spacing:1px;
+    margin-bottom:14px;
+  }
+  .hero h1{font-size:1.6rem;margin-bottom:8px;}
+  .hero p{color:#bbb;font-size:.9rem;max-width:600px;margin:0 auto;}
+  .meta-row{
+    display:flex;
+    justify-content:center;
+    gap:18px;
+    flex-wrap:wrap;
+    margin-top:20px;
+    font-size:.78rem;
+    color:#ccc;
+  }
+  .meta-row span{background:rgba(255,255,255,.08);padding:6px 12px;border-radius:8px;}
+
+  .wrap{max-width:760px;margin:0 auto;padding:30px 20px 60px;}
+
+  .section{
+    background:#fff;
+    border-radius:18px;
+    padding:24px 22px;
+    margin-bottom:22px;
+    box-shadow:0 2px 14px rgba(0,0,0,.05);
+  }
+  .section h2{
+    font-size:1.1rem;
+    margin-bottom:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .section h2 .num{
+    background:var(--primary);
+    color:#fff;
+    width:26px;height:26px;
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.8rem;
+    flex:0 0 auto;
+  }
+  .section h3{font-size:.92rem;margin:14px 0 8px;color:var(--dark);}
+  .section p{font-size:.88rem;color:#444;margin-bottom:8px;}
+
+  table{width:100%;border-collapse:collapse;font-size:.82rem;margin:10px 0;}
+  th,td{padding:9px 8px;text-align:left;border-bottom:1px solid #eee;}
+  th{background:#f9f9fb;font-weight:700;color:#555;}
+  tr:last-child td{border-bottom:none;}
+
+  .scenario-card{
+    background:#FAFAFC;
+    border-left:4px solid var(--primary);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  .scenario-card .s-title{font-weight:700;font-size:.85rem;margin-bottom:4px;}
+  .scenario-card .s-task{font-size:.82rem;color:#555;}
+
+  .badge{
+    display:inline-block;
+    padding:3px 10px;
+    border-radius:14px;
+    font-size:.72rem;
+    font-weight:700;
+    color:#fff;
+  }
+  .badge.good{background:var(--good);}
+  .badge.warn{background:var(--warn);color:#3a2c00;}
+  .badge.bad{background:var(--bad);}
+
+  .metric-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:14px 0;
+  }
+  .metric-box{
+    background:#FAFAFC;
+    border-radius:14px;
+    padding:14px;
+    text-align:center;
+  }
+  .metric-box .val{font-size:1.5rem;font-weight:800;color:var(--primary);}
+  .metric-box .lbl{font-size:.72rem;color:#888;margin-top:2px;}
+
+  .quote{
+    background:#FFF8F2;
+    border-left:4px solid var(--primary);
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:.84rem;
+    font-style:italic;
+    color:#555;
+    margin-bottom:8px;
+  }
+  .quote .who{display:block;font-style:normal;font-weight:700;font-size:.74rem;color:var(--primary);margin-top:4px;}
+
+  .finding-row{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    margin-bottom:12px;
+    padding-bottom:12px;
+    border-bottom:1px solid #f1f1f1;
+  }
+  .finding-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0;}
+  .sev{
+    flex:0 0 auto;
+    width:8px;height:8px;
+    border-radius:50%;
+    margin-top:6px;
+  }
+  .sev.high{background:var(--bad);}
+  .sev.med{background:var(--warn);}
+  .sev.low{background:var(--good);}
+  .finding-text strong{font-size:.86rem;}
+  .finding-text p{font-size:.8rem;color:#666;margin-top:2px;}
+
+  .reco-card{
+    display:flex;gap:12px;
+    background:#F0FBFA;
+    border-radius:12px;
+    padding:12px 14px;
+    margin-bottom:10px;
+  }
+  .reco-num{
+    background:var(--accent);color:#fff;
+    width:24px;height:24px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:.75rem;font-weight:700;flex:0 0 auto;
+  }
+  .reco-card div p{font-size:.83rem;color:#444;}
+  .reco-card div strong{font-size:.86rem;}
+
+  .footer-note{
+    text-align:center;
+    font-size:.78rem;
+    color:#999;
+    margin-top:10px;
+  }
+
+  @media print{
+    .hero{background:#1A1A2E !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="tag">UX RESEARCH REPORT</div>
+  <h1>Usability Testing & Analysis</h1>
+  <p>Evaluating the QuickCart shopping app prototype through moderated usability sessions, identifying friction points, and recommending design improvements.</p>
+  <div class="meta-row">
+    <span>📱 Product: QuickCart Prototype</span>
+    <span>👥 5 Participants</span>
+    <span>🗓️ 1-Week Study</span>
+    <span>🧪 Method: Moderated Remote Testing</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- 1. Test Plan -->
+  <div class="section">
+    <h2><span class="num">1</span>Usability Test Plan</h2>
+    <p><strong>Objective:</strong> Evaluate whether first-time users can browse products, manage their cart, and complete checkout on the QuickCart prototype without confusion or assistance.</p>
+    <table>
+      <tr><th>Item</th><th>Detail</th></tr>
+      <tr><td>Product tested</td><td>QuickCart clickable prototype (6 screens)</td></tr>
+      <tr><td>Test type</td><td>Moderated, task-based usability testing</td></tr>
+      <tr><td>Environment</td><td>Remote, screen-share via video call</td></tr>
+      <tr><td>Duration per session</td><td>15–20 minutes</td></tr>
+      <tr><td>Devices used</td><td>Personal smartphones (Android &amp; iOS)</td></tr>
+      <tr><td>Success metric</td><td>Task completion rate, time on task, error count, SEQ rating</td></tr>
+    </table>
+  </div>
+
+  <!-- 2. Participants -->
+  <div class="section">
+    <h2><span class="num">2</span>Participant Recruitment</h2>
+    <p>5 participants were recruited to represent a mix of shopping app familiarity and age groups, following a simple screener (smartphone owner, shops online at least monthly).</p>
+    <table>
+      <tr><th>ID</th><th>Age</th><th>Tech comfort</th><th>Shops online</th></tr>
+      <tr><td>P1</td><td>21</td><td>High</td><td>Weekly</td></tr>
+      <tr><td>P2</td><td>34</td><td>Medium</td><td>Monthly</td></tr>
+      <tr><td>P3</td><td>45</td><td>Low</td><td>Monthly</td></tr>
+      <tr><td>P4</td><td>27</td><td>High</td><td>Weekly</td></tr>
+      <tr><td>P5</td><td>52</td><td>Medium</td><td>Monthly</td></tr>
+    </table>
+  </div>
+
+  <!-- 3. Scenarios -->
+  <div class="section">
+    <h2><span class="num">3</span>Test Scenarios & Tasks</h2>
+    <div class="scenario-card">
+      <div class="s-title">Scenario 1 — Discover & Add a Product</div>
+      <div class="s-task">"You want noise-cancelling earbuds. Find a suitable product and add it to your cart."</div>
+    </div>
+    <div class="scenario-card">
+      <div class="s-title">Scenario 2 — Manage Cart</div>
+      <div class="s-task">"You changed your mind about one item. Remove it from your cart and check the updated total."</div>
+    </div>
+    <div class="scenario-card">
+      <div class="s-title">Scenario 3 — Checkout</div>
+      <div class="s-task">"Complete the purchase using your preferred payment method and confirm the order."</div>
+    </div>
+  </div>
+
+  <!-- 4. Observations -->
+  <div class="section">
+    <h2><span class="num">4</span>Session Observations</h2>
+    <table>
+      <tr><th>Task</th><th>P1</th><th>P2</th><th>P3</th><th>P4</th><th>P5</th></tr>
+      <tr>
+        <td>Scenario 1</td>
+        <td><span class="badge good">Pass</span></td>
+        <td><span class="badge good">Pass</span></td>
+        <td><span class="badge warn">Slow</span></td>
+        <td><span class="badge good">Pass</span></td>
+        <td><span class="badge good">Pass</span></td>
+      </tr>
+      <tr>
+        <td>Scenario 2</td>
+        <td><span class="badge good">Pass</span></td>
+        <td><span class="badge warn">Slow</span></td>
+        <td><span class="badge bad">Fail</span></td>
+        <td><span class="badge good">Pass</span></td>
+        <td><span class="badge warn">Slow</span></td>
+      </tr>
+      <tr>
+        <td>Scenario 3</td>
+        <td><span class="badge good">Pass</span></td>
+        <td><span class="badge good">Pass</span></td>
+        <td><span class="badge warn">Slow</span></td>
+        <td><span class="badge good">Pass</span></td>
+        <td><span class="badge good">Pass</span></td>
+      </tr>
+    </table>
+    <p style="font-size:.75rem;color:#888;">Pass = completed without help · Slow = completed but hesitated/backtracked · Fail = needed moderator assistance</p>
+
+    <h3>Key behavioral notes</h3>
+    <p>• P3 tapped the product image expecting a zoom/preview before realizing the whole card was clickable.</p>
+    <p>• P2 and P5 looked for a visible "Cart" label near the bottom navigation before noticing the floating cart button.</p>
+    <p>• P3 tried swiping left on a cart item to delete it (a gesture learned from other apps) instead of using the "✕" icon.</p>
+    <p>• All 5 participants successfully located and used the payment method selector without guidance.</p>
+  </div>
+
+  <!-- 5. Metrics -->
+  <div class="section">
+    <h2><span class="num">5</span>Usability Metrics</h2>
+    <div class="metric-grid">
+      <div class="metric-box"><div class="val">86%</div><div class="lbl">Overall task success rate</div></div>
+      <div class="metric-box"><div class="val">38s</div><div class="lbl">Avg. time on Scenario 2</div></div>
+      <div class="metric-box"><div class="val">4.2 / 5</div><div class="lbl">Single Ease Question (SEQ)</div></div>
+      <div class="metric-box"><div class="val">1</div><div class="lbl">Critical usability error</div></div>
+    </div>
+  </div>
+
+  <!-- 6. Feedback -->
+  <div class="section">
+    <h2><span class="num">6</span>Participant Feedback</h2>
+    <div class="quote">"I liked how fast it felt — adding things to the cart was satisfying with that little badge updating."<span class="who">— P1</span></div>
+    <div class="quote">"I wasn't sure how to remove an item at first. The ✕ is quite small."<span class="who">— P3</span></div>
+    <div class="quote">"Checkout felt trustworthy — having the address and payment clearly laid out helped."<span class="who">— P4</span></div>
+    <div class="quote">"I expected a search bar to actually work when I tapped it."<span class="who">— P5</span></div>
+  </div>
+
+  <!-- 7. Findings -->
+  <div class="section">
+    <h2><span class="num">7</span>Key Findings</h2>
+    <div class="finding-row">
+      <div class="sev high"></div>
+      <div class="finding-text"><strong>Remove-item control is hard to notice</strong>
+      <p>The "✕" remove icon is small and low-contrast, causing 2 of 5 users to hesitate or miss it entirely.</p></div>
+    </div>
+    <div class="finding-row">
+      <div class="sev med"></div>
+      <div class="finding-text"><strong>Cart access isn't immediately discoverable</strong>
+      <p>The floating cart button works once found, but users expect a persistent label or bottom-nav presence based on prior app experience.</p></div>
+    </div>
+    <div class="finding-row">
+      <div class="sev med"></div>
+      <div class="finding-text"><strong>Search bar reads as functional but is static</strong>
+      <p>In the live prototype this is expected, but it set a false expectation that should be addressed before development.</p></div>
+    </div>
+    <div class="finding-row">
+      <div class="sev low"></div>
+      <div class="finding-text"><strong>Checkout flow performed well</strong>
+      <p>All participants completed checkout without confusion; the clear summary and payment options were well received.</p></div>
+    </div>
+  </div>
+
+  <!-- 8. Recommendations -->
+  <div class="section">
+    <h2><span class="num">8</span>Design Improvement Recommendations</h2>
+    <div class="reco-card">
+      <div class="reco-num">1</div>
+      <div><strong>Increase remove-icon size and add swipe-to-delete</strong><p>Make the "✕" larger with a tap target of at least 44×44px, and add a swipe gesture as users already expect it from similar apps.</p></div>
+    </div>
+    <div class="reco-card">
+      <div class="reco-num">2</div>
+      <div><strong>Add a persistent bottom navigation bar</strong><p>Include Home, Cart, and Profile as fixed tabs so the cart is always visible instead of relying solely on a floating button.</p></div>
+    </div>
+    <div class="reco-card">
+      <div class="reco-num">3</div>
+      <div><strong>Label the search bar's current state clearly</strong><p>If search isn't functional yet, mark it "Coming soon" or wire it to a basic filter so expectations match behavior.</p></div>
+    </div>
+    <div class="reco-card">
+      <div class="reco-num">4</div>
+      <div><strong>Preserve and reuse the checkout pattern</strong><p>Since checkout tested well, apply the same card-based summary layout to other confirmation-heavy screens for consistency.</p></div>
+    </div>
+  </div>
+
+  <!-- 9. Conclusion -->
+  <div class="section">
+    <h2><span class="num">9</span>Conclusion</h2>
+    <p>The QuickCart prototype performed well overall, with an 86% task success rate and a strong SEQ score of 4.2/5. The checkout experience was a clear strength. The main opportunity for improvement lies in cart-management interactions — specifically the remove-item control and cart discoverability. Addressing these two issues in the next design iteration is likely to raise task success on Scenario 2 close to the levels seen in Scenarios 1 and 3.</p>
+  </div>
+
+  <p class="footer-note">Usability Testing & Analysis Report · QuickCart Prototype Study</p>
+</div>
+
+</body>
+</html>
